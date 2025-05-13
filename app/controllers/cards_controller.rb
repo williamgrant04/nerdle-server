@@ -2,9 +2,68 @@ class CardsController < ApplicationController
   def compare
     @card_to_compare = card_params
     @card = Card.order(created_at: :desc).first
+
+    render json: {
+      name: @card.name == @card_to_compare["name"],
+      mana: mana_comparison,
+      rarity: rarity_comparison,
+      type: @card_to_compare["type_line"].split()[0] == @card.card_type,
+      subtype: @card_to_compare["type_line"].split()[2] == @card.card_subtype,
+      set: @card.set == @card_to_compare["set"],
+      released_at: release_comparison,
+      colors: color_comparison
+    }, status: 200
   end
 
   private
+
+  def rarity_comparison
+    card_rarity = 1
+    compare_rarity = 1
+
+    case @card.rarity
+    when "common" then card_rarity = 1
+    when "uncommon" then card_rarity = 2
+    when "rare" then card_rarity = 3
+    when "mythic" then card_rarity = 4
+    end
+
+    case @card_to_compare["rarity"]
+    when "common" then compare_rarity = 1
+    when "uncommon" then compare_rarity = 2
+    when "rare" then compare_rarity = 3
+    when "mythic" then compare_rarity = 4
+    end
+
+    return "same" if card_rarity == compare_rarity
+    return "higher" if card_rarity > compare_rarity
+    "lower" if card_rarity < compare_rarity
+  end
+
+  def mana_comparison
+    return "higher" if @card.mana > @card_to_compare["mana"]
+    return "lower" if @card.mana < @card_to_compare["mana"]
+    "same" if @card.mana == @card_to_compare["mana"]
+  end
+
+  def release_comparison
+    released = @card.released_at.to_date.year
+    compare_released = @card_to_compare["released_at"].to_date.year
+
+    return "higher" if released > compare_released
+    return "lower" if released < compare_released
+    "same" if released == compare_released
+  end
+
+  def color_comparison
+    colors = []
+    @card.colors.each do |card_color|
+      @card_to_compare["colors"].each do |compare_color|
+        colors << compare_color if card_color.color == compare_color
+      end
+    end
+    colors
+  end
 
   def card_params
     params.require(:card).permit(:name, :mana, :rarity, :type_line, :set, :released_at, colors: [])
