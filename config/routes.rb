@@ -1,3 +1,3 @@
 Rails.application.routes.draw do
-  get "/compare", to: "cards#compare"
+  post "/compare", to: "cards#compare"
 end
