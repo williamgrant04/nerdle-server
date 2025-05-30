@@ -52,9 +52,13 @@ class CardsController < ApplicationController
   end
 
   def mana_comparison
-    return "higher" if @card.mana > @card_to_compare["mana"]
-    return "lower" if @card.mana < @card_to_compare["mana"]
-    "same" if @card.mana == @card_to_compare["mana"]
+    # hls means higher, lower, same
+    hls = "same" if @card.mana == @card_to_compare["mana"]
+    hls = "higher" if @card.mana > @card_to_compare["mana"]
+    hls = "lower" if @card.mana < @card_to_compare["mana"]
+    diff = @card.mana - @card_to_compare["mana"] <= 2 if hls == "higher"
+    diff = @card_to_compare["mana"] - @card.mana <= 2 if hls == "lower"
+    { hls: hls, diff: diff }
   end
 
   def release_comparison
