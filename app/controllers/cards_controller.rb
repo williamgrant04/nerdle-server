@@ -11,7 +11,10 @@ class CardsController < ApplicationController
       subtype: @card_to_compare["type_line"].split()[2] == @card.card_subtype,
       set: @card.set == @card_to_compare["set"],
       released_at: release_comparison,
-      colors: color_comparison
+      colors: {
+        all: color_comparison[:colors],
+        matching: color_comparison[:matching]
+      }
     }, status: 200
   end
 
@@ -57,12 +60,15 @@ class CardsController < ApplicationController
 
   def color_comparison
     colors = []
+    matching = []
     @card.colors.each do |card_color|
+      colors << card_color.color
       @card_to_compare["colors"].each do |compare_color|
-        colors << compare_color if card_color.color == compare_color
+        matching << compare_color if card_color.color == compare_color
       end
     end
-    colors
+
+    { colors: @card_to_compare["colors"].sort == colors.sort, matching: matching }
   end
 
   def card_params
