@@ -18,6 +18,14 @@ class CardsController < ApplicationController
     }, status: 200
   end
 
+  def date
+    @card = Card.order(created_at: :desc).first
+
+    render json: {
+      date: @card.created_at.to_date
+    }, status: 200
+  end
+
   private
 
   def rarity_comparison
