@@ -7,8 +7,8 @@ class CardsController < ApplicationController
       name: @card.name == @card_to_compare["name"],
       mana: mana_comparison,
       rarity: rarity_comparison,
-      type: @card_to_compare["type_line"].split()[0] == @card.card_type,
-      subtype: @card_to_compare["type_line"].split()[2] == @card.card_subtype,
+      type: @card_to_compare["type_line"].split("—")[0].strip == @card.card_type,
+      subtype: @card_to_compare["type_line"].split("—")[1].strip == @card.card_subtype,
       set: @card.set == @card_to_compare["set"],
       released_at: release_comparison,
       colors: {
