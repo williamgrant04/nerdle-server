@@ -7,8 +7,8 @@ class CardsController < ApplicationController
       name: @card.name == @card_to_compare["name"],
       mana: mana_comparison,
       rarity: rarity_comparison,
-      type: @card_to_compare["type_line"].split("—")[0].strip == @card.card_type,
-      subtype: @card_to_compare["type_line"].split("—")[1].strip == @card.card_subtype,
+      type: @card_to_compare["type_line"].split("—")[0]&.strip == @card.type_line.split("—")[0]&.strip,
+      subtype: @card_to_compare["type_line"].split("—")[1]&.strip == @card.type_line.split("—")[1]&.strip,
       set: @card.set == @card_to_compare["set"],
       released_at: release_comparison,
       colors: {
@@ -23,6 +23,22 @@ class CardsController < ApplicationController
 
     render json: {
       date: @card.created_at.to_date
+    }, status: 200
+  end
+
+  def lost
+    @card = Card.order(created_at: :desc).first
+
+    render json: {
+      name: @card.name,
+      cmc: @card.mana,
+      rarity: @card.rarity,
+      type_line: @card.type_line,
+      set: @card.set,
+      set_image: @card.set_image,
+      card_image: @card.card_image,
+      released_at: @card.released_at,
+      colors: @card.colors.map(&:color)
     }, status: 200
   end
 
