@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_05_13_173148) do
+ActiveRecord::Schema[8.0].define(version: 2025_05_31_110320) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -18,12 +18,13 @@ ActiveRecord::Schema[8.0].define(version: 2025_05_13_173148) do
     t.string "name"
     t.integer "mana"
     t.string "rarity"
-    t.string "card_type"
-    t.string "card_subtype"
     t.string "set"
     t.date "released_at"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "set_image"
+    t.string "card_image"
+    t.string "type_line"
   end
 
   create_table "colors", force: :cascade do |t|
