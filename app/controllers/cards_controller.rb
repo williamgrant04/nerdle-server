@@ -22,7 +22,8 @@ class CardsController < ApplicationController
     @card = Card.order(created_at: :desc).first
 
     render json: {
-      date: @card.created_at.to_date
+      date: @card.created_at.to_date,
+      day: Card.count
     }, status: 200
   end
 
