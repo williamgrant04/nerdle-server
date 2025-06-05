@@ -79,8 +79,8 @@ class CardsController < ApplicationController
   end
 
   def release_comparison
-    released = @card.released_at.to_date.year
-    compare_released = @card_to_compare["released_at"].to_date.year
+    released = @card.released_at.to_date
+    compare_released = @card_to_compare["released_at"].to_date
 
     return "higher" if released > compare_released
     return "lower" if released < compare_released
